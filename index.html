@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfólio |LAIS QUEIROZ</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Fonte base */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FAF0E6;
+            color: #696969;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            background-color:#008B8B;
+        }
+
+        .navbar {
+            max-width: 1920px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            color: #fff;
+            font-weight: bold;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #4B0082;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            /* cobre a tela inteira */
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('sem-nome.png') center center / cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 0px;
+        }
+
+        .foto-perfil {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid Crimson;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero-content .social-icons img {
+            width: 60px;
+            height: 40px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 10px 0 20px;
+        }
+
+        .social-icons img {
+            width: 45px;
+            height: 24px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons img:hover {
+            transform: scale(1.3);
+        }
+
+        .habilidades {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: left;
+        }
+
+        .habilidades h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #222;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+        }
+
+        .skill span {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .barra {
+            background-color: #DCDCDC;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 15px;
+        }
+
+        .progresso {
+            height: 100%;
+            background-color: #008B8B;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #BC8F8F;
+            color: rgb(255, 255, 255);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #00FF00;
+        }
+
+        /* Seções */
+        section {
+            max-width: 1920px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        /* Sobre */
+        .sobre h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #222;
+        }
+
+        .sobre p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Projetos */
+        .projetos h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #222;
+        }
+
+        .projetos-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .projeto-card {
+            background-color: #DCDCDC;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            flex: 1 1 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+
+        .projeto-card img {
+            width: 100%;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .projeto-card h3 {
+            margin: 15px 0 10px;
+            color: #222;
+        }
+
+        .projeto-card p {
+            padding: 0 15px;
+            font-size: 0.95rem;
+            color: #555;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .btn-secundario {
+            margin-top: 15px;
+            background-color: #0077cc;
+            padding: 10px 25px;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-secundario:hover {
+            background-color: #5F9EA0;
+        }
+
+        .form-contato button:hover {
+            background-color: #ff6333;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #F8F8FF;
+            color: #aaa;
+            text-align: center;
+            padding: 20px 10px;
+            margin-top: 60px;
+        }
+
+        section[id] {
+            scroll-margin-top: 90px;
+            /* altura do header */
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .projetos-container {
+                flex-direction: column;
+                gap: 25px;
+                align-items: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                max-width: 100%;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">LAIS QUEIROZ</div>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="WhatsApp Image 2025-10-10 at 19.39.53.png" alt="foto de perfil" class="foto-perfil">
+
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/lais-queiroz-1ba06b324" target="_blank">
+                    <img src="linkedin-icon.png" alt="Linkedin">
+                </a>
+                <a href="mailto:lais.silva.383contato@gmail.com">
+                    <img src="gmail-icon.png" alt="gmail">
+                </a>
+            </div>
+
+            <h1>Olá, eu sou a Lais</h1>
+            <p>Estudante de ETEC técnico em marketing | Designer | Criador de Soluções</p>
+        </div>
+
+    </section>
+
+    <section id="sobre" class="sobre">
+        <h2>Sobre Mim</h2>
+        <p>Sou estudante da ETEC, onde faço o Ensino Médio junto com o curso técnico em Marketing. Durante esse tempo,
+            aprendi bastante sobre como funciona a comunicação entre marcas e pessoas, como criar campanhas e entender o
+            público.
+            Já participei de projetos práticos, como criação de logo, planejamento de ações promocionais e pesqusas de
+            mercado. Gosto de trabalhar em equipe, sou curiosa e estou sempre buscando aprender mais sobre o mundo do
+            marketing.
+            Meu objetivo é crescer profissionalmente e usar o que aprendi para ajudar empresas a se conectarem melhor
+            com seus clientes.</p>
+    </section>
+      <section id="habilidades" class="habilidades">
+        <h2>Minhas Habilidades</h2>
+        <div class="skills-container">
+            <div class="skill">
+                <span>Demarketing</span>
+                <div class="barra">
+                    <div class="progresso" style="width: 90%;"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>Marketing Digital</span>
+                <div class="barra">
+                    <div class="progresso" style="width: 80%;"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>Marketing de conteudo</span>
+                <div class="barra">
+                    <div class="progresso" style="width: 70%;"></div>
+                </div>
+            </div>
+            <div class="skill">
+                <span>Comunicação</span>
+                <div class="barra">
+                    <div class="progresso" style="width: 95%;"></div>
+                </div>
+            </div>
+	     	    <div class="skill">
+                <span>Design</span>
+                <div class="barra">
+                    <div class="progresso" style="width: 95%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="projetos" class="projetos">
+        <h2>Projetos</h2>
+        <div class="projetos-container">
+            <div class="projeto-card">
+                <img src="iphone-16.png" alt="Projeto 1" />
+                <h3>Projeto 1</h3>
+                <p>Projeto de merchadising-Iphone 16 e Wicked</p>
+                <a href="p1.html" target="_blank" class="btn-secundario">Ver Projeto</a>
+            </div>
+            <div class="projeto-card">
+                <img src="a.png" alt="Projeto 2" />
+                <h3>Projeto 2</h3>
+                <p>Projeto integrador II-Organicum Pharma </p>
+                <a href="p2.html" target="_blank" class="btn-secundario">Ver Projeto</a>
+            </div>
+            <div class="projeto-card">
+                <img src="Bravix8.png" alt="Projeto 3" />
+                <h3>Projeto 3</h3>
+                <p>Agencia Bravix- consultoria de Marketing</p>
+                <a href="p3.html" target="_blank" class="btn-secundario">Ver Projeto</a>
+            </div>
+        </div>
+   
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2025 Lais queiroz. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>
